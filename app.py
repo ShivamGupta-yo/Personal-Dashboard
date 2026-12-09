@@ -43,11 +43,11 @@ app = Flask(__name__, static_folder="static", static_url_path="")
 
 # ---------------------------------------------------------------- safety
 
-@app.before_request
-def only_local():
-    """Refuse requests whose Host header is not this machine (blocks DNS-rebinding tricks)."""
-    if request.host.split(":")[0] not in ("127.0.0.1", "localhost"):
-        abort(403, "This app only answers on localhost.")
+# @app.before_request
+# def only_local():
+#     """Refuse requests whose Host header is not this machine (blocks DNS-rebinding tricks)."""
+#     if request.host.split(":")[0] not in ("127.0.0.1", "localhost"):
+#         abort(403, "This app only answers on localhost.")
 
 
 @app.errorhandler(400)
